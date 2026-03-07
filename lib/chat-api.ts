@@ -17,9 +17,10 @@ import {
 
 let browserClient: SupabaseClient<Database> | null = null;
 
-function requireEnv(name: "NEXT_PUBLIC_SUPABASE_URL" | "NEXT_PUBLIC_SUPABASE_ANON_KEY") {
-  const value = process.env[name];
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
+function requireConfiguredValue(value: string | undefined, name: string) {
   if (!value) {
     throw new Error(`缺少环境变量 ${name}`);
   }
@@ -30,8 +31,8 @@ function requireEnv(name: "NEXT_PUBLIC_SUPABASE_URL" | "NEXT_PUBLIC_SUPABASE_ANO
 export function getSupabaseBrowserClient() {
   if (!browserClient) {
     browserClient = createClient<Database>(
-      requireEnv("NEXT_PUBLIC_SUPABASE_URL"),
-      requireEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
+      requireConfiguredValue(supabaseUrl, "NEXT_PUBLIC_SUPABASE_URL"),
+      requireConfiguredValue(supabaseAnonKey, "NEXT_PUBLIC_SUPABASE_ANON_KEY"),
     );
   }
 
